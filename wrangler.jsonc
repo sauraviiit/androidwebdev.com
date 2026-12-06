@@ -8,6 +8,12 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "kv_namespaces": [
+    {
+      "binding": "CHAT_KV",
+      "id": "6e9cc22c47d4479eadcf2b74b0a22f62"
+    }
+  ],
   "routes": [
     {
       "pattern": "androidwebdev.com",

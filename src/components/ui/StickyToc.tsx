@@ -47,7 +47,7 @@ export function StickyToc({
   return (
     <>
       {/* Mobile Jump-to-Estimate floating CTA */}
-      <div className="fixed bottom-4 left-4 right-4 z-30 flex justify-center lg:hidden">
+      <div className="fixed bottom-5 left-4 z-30 lg:hidden">
         <a
           href={estimateAnchor}
           className="inline-flex items-center gap-2 rounded-full border border-emerald-400/50 bg-[#0b1120]/95 px-5 py-2.5 text-xs font-semibold text-emerald-300 shadow-2xl backdrop-blur-md"
