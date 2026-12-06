@@ -1,13 +1,13 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  Bot,
-  Cloud,
-  Layers,
-  Palette,
+  Building2,
+  Cpu,
+  Globe2,
+  Lock,
+  Quote,
+  Scale,
   ShieldCheck,
-  Smartphone,
-  Users,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,6 +20,7 @@ import {
   PortfolioShowcase,
   type PortfolioItem,
 } from "@/components/ui/PortfolioShowcase";
+import { ServicesExplorer } from "@/components/ui/ServicesExplorer";
 import { TechTabs } from "@/components/ui/TechTabs";
 import { FALLBACK_FAQS } from "@/lib/content/fallback";
 import { resolveMedia } from "@/lib/media/registry";
@@ -30,48 +31,54 @@ import {
   getGuides,
   getIndustries,
   getPosts,
-  getServices,
   getSiteMedia,
 } from "@/sanity/lib/queries";
 
 export const revalidate = false;
 
-const SERVICE_ICONS = [
-  Smartphone,
-  Layers,
-  Bot,
-  Palette,
-  Cloud,
-  Users,
-];
-
-const ENGINEERING_STANDARDS = [
-  "ISO-Aligned Security",
-  "HIPAA-Ready AI",
-  "PCI-DSS Architecture",
-  "SOC 2 Access Controls",
-  "95+ Core Web Vitals",
-  "100% IP Ownership",
+const COMPLIANCE_PILLARS = [
+  {
+    icon: Lock,
+    title: "Data Privacy & Protection",
+    desc: "GDPR & CCPA consent architecture, encryption at rest/transit, and minimal PII retention.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Security & Risk Management",
+    desc: "ISO-aligned SDLC controls, zero-trust API access, and automated dependency audits.",
+  },
+  {
+    icon: Cpu,
+    title: "AI & Technology-Specific Regulations",
+    desc: "BAA-signed LLM routing, PII scrubbing middleware, and human-in-the-loop guardrails.",
+  },
+  {
+    icon: Building2,
+    title: "Industry-Specific Standards",
+    desc: "HIPAA-ready healthcare flows, HL7/FHIR integration, and PCI-DSS payment isolation.",
+  },
+  {
+    icon: Scale,
+    title: "Global & Regulatory Frameworks",
+    desc: "SOC 2 audit trails, immutable webhook logs, and role-based access governance.",
+  },
+  {
+    icon: Globe2,
+    title: "Compliance for Cloud & SaaS",
+    desc: "Strict CSP, HSTS preload, Cloudflare WAF + Turnstile bot protection, and edge caching.",
+  },
 ];
 
 export default async function HomePage() {
-  const [
-    services,
-    industries,
-    caseStudies,
-    costGuides,
-    guides,
-    posts,
-    siteMedia,
-  ] = await Promise.all([
-    getServices(),
-    getIndustries(),
-    getCaseStudies(),
-    getCostGuides(),
-    getGuides(),
-    getPosts(),
-    getSiteMedia(),
-  ]);
+  const [industries, caseStudies, costGuides, guides, posts, siteMedia] =
+    await Promise.all([
+      getIndustries(),
+      getCaseStudies(),
+      getCostGuides(),
+      getGuides(),
+      getPosts(),
+      getSiteMedia(),
+    ]);
 
   const heroMedia = resolveMedia("heroShowcase", siteMedia);
   const aiLabMedia = resolveMedia("aiLabVisual", siteMedia);
@@ -93,7 +100,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={buildFaqSchema(FALLBACK_FAQS)} />
 
-      {/* Full-Bleed Cinematic Hero (Appinventiv-Inspired Enterprise Style) */}
+      {/* 1. Full-Bleed Cinematic Hero */}
       <section className="relative flex min-h-[82vh] w-full items-center overflow-hidden bg-black">
         <Image
           src={heroMedia.src}
@@ -104,7 +111,6 @@ export default async function HomePage() {
           className="object-cover object-center"
         />
 
-        {/* Multi-stop gradient scrim for razor-sharp white typography */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/25"
@@ -141,7 +147,6 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Bottom-right ecosystem stack strip */}
           <div className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-white/15 pt-6">
             <div className="flex flex-wrap gap-6 text-xs text-slate-300">
               <span>
@@ -172,90 +177,36 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Compliance & Engineering Trust Bar */}
-      <section className="border-y border-white/10 bg-[#070a10] py-5">
-        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
-          <span className="font-mono text-xs uppercase tracking-widest text-slate-400">
-            Security &amp; Quality Baseline
-          </span>
-          <div className="flex flex-wrap gap-2.5">
-            {ENGINEERING_STANDARDS.map((badge) => (
-              <span
-                key={badge}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium text-slate-200"
-              >
-                <ShieldCheck className="h-3.5 w-3.5 text-[#146ef5]" />
-                {badge}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6 Core Enterprise Service Categories */}
+      {/* 2. Interactive Technology Services Explorer */}
       <section id="services" className="scroll-reveal bg-black py-20">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-widest text-[#146ef5]">
-                Core Services Portfolio
-              </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                End-to-end digital product engineering capabilities
-              </h2>
-            </div>
-            <Link
-              href="/cost-calculator"
-              className="text-sm font-semibold text-[#4d94ff] hover:text-white"
-            >
-              Scope Your Stack &rarr;
-            </Link>
+          <div className="mb-10 max-w-3xl">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#146ef5]">
+              Core Capabilities
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Technology Services Built Around Your Business Goals
+            </h2>
           </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, idx) => {
-              const Icon =
-                SERVICE_ICONS[idx % SERVICE_ICONS.length] ?? ShieldCheck;
-              return (
-                <article
-                  key={service.slug}
-                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0a0e17] p-7 transition hover:border-[#146ef5]/60"
-                >
-                  <div>
-                    <div className="inline-grid h-11 w-11 place-items-center rounded-xl bg-[#146ef5]/15 text-[#4d94ff]">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                      {service.hero.eyebrow}
-                    </p>
-                    <h3 className="mt-1 text-xl font-bold text-white">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                      {service.hero.subheadline}
-                    </p>
-                  </div>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#4d94ff] hover:text-white"
-                  >
-                    Explore Service <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
+          <ServicesExplorer />
         </div>
       </section>
 
-      {/* AI & Innovation Lab Spotlight */}
+      {/* 3. Featured Portfolio / Case Studies */}
       <section
-        id="ai-lab"
+        id="case-studies"
         className="scroll-reveal border-y border-white/10 bg-[#070a10] py-20"
       >
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+          <PortfolioShowcase items={portfolioItems} />
+        </div>
+      </section>
+
+      {/* 4. Enterprise AI Engineered Around Agentic Systems */}
+      <section id="ai-lab" className="scroll-reveal bg-black py-20">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0a0e17] shadow-2xl">
               <Image
                 src={aiLabMedia.src}
                 alt={aiLabMedia.alt}
@@ -267,16 +218,16 @@ export default async function HomePage() {
           </div>
           <div className="lg:col-span-6">
             <p className="font-mono text-xs uppercase tracking-widest text-[#146ef5]">
-              Center of Excellence &middot; AndroidWebDev AI Lab
+              AndroidWebDev AI Lab
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Enterprise Generative AI, RAG &amp; Agentic Workflows
+              Enterprise AI Engineered Around Agentic Systems
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Ship production AI features without compliance risk. From
-              citation-grounded RAG over internal documents to HIPAA-aligned
-              triage copilots and on-device Android ML, our AI pod moves from
-              prototype to monitored production in weeks.
+              Move beyond basic chat wrappers. We engineer citation-grounded
+              RAG, multi-agent CRM/ERP orchestration, PII scrubbing edge
+              proxies, and on-device Android ML models built for production
+              reliability.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
@@ -289,87 +240,194 @@ export default async function HomePage() {
                 href="/cost-to-build/hipaa-compliant-ai-medical-chatbot"
                 className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/30"
               >
-                AI Chatbot Cost Guide
+                HIPAA AI Cost Guide
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Featured Portfolio / Sample Case Studies */}
-      <section id="case-studies" className="scroll-reveal bg-black py-20">
+      {/* 5. Words From Partners (Editable Testimonial Placeholders) */}
+      <section className="scroll-reveal border-y border-white/10 bg-[#070a10] py-20">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <PortfolioShowcase items={portfolioItems} />
+          <div className="mb-10 max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#146ef5]">
+              Client Feedback Template
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Words From Our Product &amp; Engineering Partners
+            </h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {caseStudies.map((cs) => (
+              <blockquote
+                key={cs.slug}
+                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0a0e17] p-6"
+              >
+                <div>
+                  <Quote className="h-6 w-6 text-[#146ef5]" />
+                  <p className="mt-4 text-sm leading-relaxed text-slate-200">
+                    &ldquo;
+                    {cs.testimonial?.quote || cs.architectureSummary}
+                    &rdquo;
+                  </p>
+                </div>
+                <footer className="mt-6 border-t border-white/10 pt-4 text-xs">
+                  <p className="font-bold text-white">
+                    {cs.testimonial?.author || "Engineering Lead"}
+                  </p>
+                  <p className="text-slate-400">
+                    {cs.testimonial?.role || cs.clientName}
+                  </p>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 9 Enterprise Industry Verticals */}
+      {/* 6. Proven Engineering Metrics */}
+      <section className="scroll-reveal bg-black py-16">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+          <div className="rounded-3xl border border-white/10 bg-gradient-to-r from-[#0a0e17] via-[#0e1729] to-[#0a0e17] p-8 sm:p-10">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+              Proven Architecture. Built for Production Scale.
+            </h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <p className="text-3xl font-extrabold text-[#4d94ff]">95+</p>
+                <p className="mt-1 text-xs text-slate-300">
+                  Mobile Lighthouse Target
+                </p>
+              </div>
+              <div>
+                <p className="text-3xl font-extrabold text-[#4d94ff]">
+                  &lt; 1.8s
+                </p>
+                <p className="mt-1 text-xs text-slate-300">
+                  Largest Contentful Paint Budget
+                </p>
+              </div>
+              <div>
+                <p className="text-3xl font-extrabold text-[#4d94ff]">
+                  &lt; 2s
+                </p>
+                <p className="mt-1 text-xs text-slate-300">
+                  Sanity On-Demand ISR Refresh
+                </p>
+              </div>
+              <div>
+                <p className="text-3xl font-extrabold text-[#4d94ff]">100%</p>
+                <p className="mt-1 text-xs text-slate-300">
+                  Client IP &amp; Repo Ownership
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Building With Compliance and Risk in Mind (6 Cards) */}
+      <section className="scroll-reveal border-y border-white/10 bg-[#070a10] py-20">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+          <div className="mb-10 max-w-3xl">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#146ef5]">
+              Enterprise Governance
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Building With Compliance and Risk in Mind
+            </h2>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {COMPLIANCE_PILLARS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <article
+                  key={item.title}
+                  className="rounded-2xl border border-white/10 bg-[#0a0e17] p-6"
+                >
+                  <div className="inline-grid h-10 w-10 place-items-center rounded-xl bg-[#146ef5]/15 text-[#4d94ff]">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-4 text-lg font-bold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                    {item.desc}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Strategic Tech Ecosystem */}
+      <section className="scroll-reveal bg-black py-20">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#146ef5]">
+            Technology Alliances &amp; Stack
+          </p>
+          <h2 className="mt-2 mb-6 text-3xl font-bold tracking-tight text-white">
+            Modern Platforms That Power Innovation
+          </h2>
+          <TechTabs />
+        </div>
+      </section>
+
+      {/* 9. Solving Complex Challenges Across Every Major Sector (21 Industries) */}
       <section
         id="industries"
         className="scroll-reveal border-y border-white/10 bg-[#070a10] py-20"
       >
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <div className="max-w-2xl">
+          <div className="mb-10 max-w-3xl">
             <p className="font-mono text-xs uppercase tracking-widest text-[#146ef5]">
-              Industries We Serve
+              21 Industry Verticals
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Domain-specific compliance &amp; product engineering
+              Solving Complex Challenges Across Every Major Sector
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {industries.map((industry) => (
               <Link
                 key={industry.slug}
                 href={`/industries/${industry.slug}`}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0a0e17] p-6 transition hover:border-[#146ef5]/60"
+                className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0a0e17] p-5 transition hover:border-[#146ef5]/60"
               >
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-bold text-white">{industry.title}</h3>
-                    <div className="flex flex-wrap gap-1">
-                      {industry.complianceBadges.slice(0, 2).map((badge) => (
-                        <span
-                          key={badge}
-                          className="rounded-md border border-[#146ef5]/35 bg-[#146ef5]/10 px-2 py-0.5 font-mono text-[10px] text-[#7ab3ff]"
-                        >
-                          {badge}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-bold text-white group-hover:text-[#4d94ff]">
+                      {industry.title}
+                    </h3>
+                    <ArrowUpRight className="h-4 w-4 text-slate-500 group-hover:text-[#4d94ff]" />
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                  <p className="mt-2 line-clamp-2 text-xs text-slate-400">
                     {industry.summary}
                   </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#4d94ff]">
-                  Explore Industry <ArrowRight className="h-3.5 w-3.5" />
-                </span>
+                <div className="mt-3 flex flex-wrap gap-1">
+                  {industry.complianceBadges.slice(0, 2).map((badge) => (
+                    <span
+                      key={badge}
+                      className="rounded border border-[#146ef5]/30 bg-[#146ef5]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#7ab3ff]"
+                    >
+                      {badge}
+                    </span>
+                  ))}
+                </div>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Tech Stack Tabs */}
-      <section className="scroll-reveal bg-black py-20">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#146ef5]">
-            Engineering Stack
-          </p>
-          <h2 className="mt-2 mb-6 text-3xl font-bold tracking-tight text-white">
-            Modern frameworks built for speed &amp; security
-          </h2>
-          <TechTabs />
-        </div>
-      </section>
-
-      {/* Programmatic Cost Guides + Insights */}
-      <section
-        id="cost-guides"
-        className="scroll-reveal border-y border-white/10 bg-[#070a10] py-20"
-      >
+      {/* 10. Programmatic Cost Guides + 5-Step Interactive Calculator */}
+      <section id="cost-guides" className="scroll-reveal bg-black py-20">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-widest text-[#146ef5]">
@@ -415,7 +473,7 @@ export default async function HomePage() {
               <Link
                 key={guide.slug}
                 href={`/guides/${guide.slug}`}
-                className="rounded-2xl border border-white/10 bg-black p-5 transition hover:border-[#146ef5]/50"
+                className="rounded-2xl border border-white/10 bg-[#0a0e17] p-5 transition hover:border-[#146ef5]/50"
               >
                 <span className="font-mono text-xs text-[#4d94ff]">
                   Technical Guide &middot; {guide.readTime}
@@ -428,7 +486,7 @@ export default async function HomePage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="rounded-2xl border border-white/10 bg-black p-5 transition hover:border-[#146ef5]/50"
+                className="rounded-2xl border border-white/10 bg-[#0a0e17] p-5 transition hover:border-[#146ef5]/50"
               >
                 <span className="font-mono text-xs text-slate-400">
                   Engineering Blog &middot; {post.readTime}
@@ -438,33 +496,30 @@ export default async function HomePage() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Interactive 5-Step App / AI Cost Calculator */}
-      <section id="estimator" className="scroll-reveal bg-black py-20">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-widest text-[#146ef5]">
-                5-Step Cost Calculator
-              </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
-                Calculate your Android, Web, SaaS, or AI Agent build cost
-              </h2>
+          <div id="estimator" className="mt-16">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <p className="font-mono text-xs uppercase tracking-widest text-[#146ef5]">
+                  5-Step Cost Calculator
+                </p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
+                  Calculate your Android, Web, SaaS, or AI Agent build cost
+                </h2>
+              </div>
+              <Link
+                href="/cost-calculator"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4d94ff] hover:text-white"
+              >
+                Open Fullscreen Calculator <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-            <Link
-              href="/cost-calculator"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4d94ff] hover:text-white"
-            >
-              Open Fullscreen Calculator <ArrowRight className="h-4 w-4" />
-            </Link>
+            <CostCalculatorWidget compact syncUrl={false} />
           </div>
-          <CostCalculatorWidget compact syncUrl={false} />
         </div>
       </section>
 
-      {/* FAQ Section */}
+      {/* 11. Frequently Asked Questions */}
       <section
         id="faq"
         className="scroll-reveal border-t border-white/10 bg-[#070a10] py-20"
@@ -472,17 +527,17 @@ export default async function HomePage() {
         <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
           <div className="mb-8">
             <p className="font-mono text-xs uppercase tracking-widest text-[#146ef5]">
-              Agency &amp; Media FAQ
+              FAQ
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
-              Common technical &amp; editing questions
+              Frequently Asked Questions
             </h2>
           </div>
           <FaqAccordion items={FALLBACK_FAQS} />
         </div>
       </section>
 
-      {/* Contact / Leads Section */}
+      {/* 12. Global Consultation & Lead Capture */}
       <section id="contact" className="bg-black py-20 pb-24">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <div className="grid gap-10 rounded-3xl border border-white/15 bg-[#0a0e17] p-6 shadow-2xl sm:p-10 lg:grid-cols-12">

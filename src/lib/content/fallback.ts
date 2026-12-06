@@ -437,38 +437,8 @@ const SERVICE_REFS: ServiceSummaryRef[] = FALLBACK_SERVICES.map((s) => ({
 
 export const FALLBACK_INDUSTRIES: IndustryPageData[] = [
   {
-    slug: "fintech-and-commerce",
-    title: "FinTech & Banking",
-    _updatedAt: "2026-12-07T00:00:00Z",
-    summary:
-      "Digital wallets, KYC onboarding, real-time ledgers, and PCI-DSS-aligned mobile & web platforms engineered for trust.",
-    challenges: [
-      "Checkout and KYC drop-offs on congested mobile networks",
-      "Strict compliance, CSP hardening, and bot/fraud abuse",
-    ],
-    complianceBadges: ["PCI-DSS", "SOC 2", "GDPR"],
-    solutions: [
-      "Offline-resilient Kotlin flows and edge-cached web storefronts",
-      "Hardened APIs with Turnstile, rate limits, and HMAC verification",
-    ],
-    faqs: [
-      {
-        question: "How do you protect fintech lead and payment endpoints?",
-        answer:
-          "We pair Cloudflare WAF + Turnstile challenges with strict CSP headers, rate limiting, and HMAC-signed webhooks.",
-      },
-    ],
-    relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[4]!],
-    seo: {
-      metaTitle: "FinTech & Banking App Development | AndroidWebDev",
-      metaDescription:
-        "PCI-DSS-aware Kotlin Android wallets and hardened Next.js FinTech platforms.",
-      noIndex: false,
-    },
-  },
-  {
     slug: "healthcare-and-telemedicine",
-    title: "Healthcare & Telemedicine",
+    title: "Healthcare",
     _updatedAt: "2026-12-07T00:00:00Z",
     summary:
       "HIPAA-ready telemedicine apps, patient portals, FHIR/HL7 integrations, and AI medical triage workflows.",
@@ -489,49 +459,67 @@ export const FALLBACK_INDUSTRIES: IndustryPageData[] = [
       },
     ],
     relatedServices: [SERVICE_REFS[2]!, SERVICE_REFS[0]!],
-    seo: {
-      metaTitle: "Healthcare & HIPAA Telemedicine Apps | AndroidWebDev",
-      metaDescription:
-        "HIPAA-ready mobile apps, WebRTC consults, and compliant AI triage chatbots.",
-      noIndex: false,
-    },
   },
   {
-    slug: "saas-and-developer-tools",
-    title: "SaaS & Developer Platforms",
+    slug: "fintech-and-commerce",
+    title: "Finance",
     _updatedAt: "2026-12-07T00:00:00Z",
     summary:
-      "High-velocity SEO silos, interactive ROI calculators, multi-tenant dashboards, and companion Android apps for SaaS teams.",
+      "Digital wallets, KYC onboarding, wealth platforms, and PCI-DSS-aligned mobile & web applications.",
     challenges: [
-      "Slow client-heavy marketing pages inflating paid CAC",
-      "Engineering bottlenecks for every landing page launch",
+      "Checkout and KYC drop-offs on congested mobile networks",
+      "Strict compliance, CSP hardening, and bot/fraud abuse",
     ],
-    complianceBadges: ["SOC 2", "GDPR", "ISO 27001"],
+    complianceBadges: ["PCI-DSS", "SOC 2", "GDPR"],
     solutions: [
-      "Sub-second Next.js App Router silos backed by Sanity CMS",
-      "Interactive ROI calculators and Turnstile-protected lead capture",
+      "Offline-resilient Kotlin flows and edge-cached web storefronts",
+      "Hardened APIs with Turnstile, rate limits, and HMAC verification",
     ],
-    faqs: [
-      {
-        question: "How fast can marketing launch new SEO pages?",
-        answer:
-          "With Sanity page-builder schemas and On-Demand ISR, new pages publish globally in under 2 seconds.",
-      },
+    faqs: [],
+    relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[4]!],
+  },
+  {
+    slug: "banking-digital-platforms",
+    title: "Banking",
+    _updatedAt: "2026-12-07T00:00:00Z",
+    summary:
+      "Core banking modernization, biometric Android mobile banking, and real-time fraud monitoring.",
+    challenges: [
+      "Modernizing legacy core banking APIs without downtime",
+      "Biometric authentication & strict zero-trust security",
     ],
-    relatedServices: [SERVICE_REFS[1]!, SERVICE_REFS[4]!],
-    seo: {
-      metaTitle: "SaaS Web & Android Engineering | AndroidWebDev",
-      metaDescription:
-        "Fast Next.js SEO silos, interactive calculators, and multi-tenant SaaS engineering.",
-      noIndex: false,
-    },
+    complianceBadges: ["PCI-DSS", "ISO 27001"],
+    solutions: [
+      "API gateway modernization on edge workers",
+      "Hardware-backed Android Keystore biometric security",
+    ],
+    faqs: [],
+    relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[4]!],
+  },
+  {
+    slug: "restaurant-foodtech",
+    title: "Restaurant",
+    _updatedAt: "2026-12-07T00:00:00Z",
+    summary:
+      "Mobile ordering apps, kitchen display sync, loyalty engines, and instant checkout storefronts.",
+    challenges: [
+      "High peak-hour order spikes during meal windows",
+      "Seamless POS integration across franchise locations",
+    ],
+    complianceBadges: ["PCI-DSS"],
+    solutions: [
+      "Serverless autoscaling edge checkout",
+      "60fps Kotlin ordering & loyalty apps",
+    ],
+    faqs: [],
+    relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[1]!],
   },
   {
     slug: "ecommerce-and-retail",
-    title: "eCommerce & Retail",
+    title: "eCommerce",
     _updatedAt: "2026-12-07T00:00:00Z",
     summary:
-      "Omnichannel mobile storefronts, instant-loading product catalogs, loyalty apps, and real-time order tracking.",
+      "Omnichannel mobile storefronts, instant-loading product catalogs, loyalty apps, and live tracking.",
     challenges: [
       "High cart abandonment on slow mobile pages",
       "Syncing inventory, payments, and live delivery status",
@@ -545,26 +533,116 @@ export const FALLBACK_INDUSTRIES: IndustryPageData[] = [
     relatedServices: [SERVICE_REFS[1]!, SERVICE_REFS[0]!],
   },
   {
-    slug: "edtech-and-elearning",
-    title: "EdTech & eLearning",
+    slug: "ev-and-clean-energy",
+    title: "EV",
     _updatedAt: "2026-12-07T00:00:00Z",
     summary:
-      "Interactive LMS platforms, offline video study apps, AI tutoring copilots, and student analytics dashboards.",
+      "EV charging station finder apps, OCPP telemetry dashboards, and seamless wallet payments.",
     challenges: [
-      "Reliable video & quiz playback on low-bandwidth mobile networks",
-      "Personalizing learning paths without heavy client bloat",
+      "Real-time charger availability sync on cellular networks",
+      "OCPP protocol telemetry & instant payment settlement",
     ],
-    complianceBadges: ["FERPA-Ready", "GDPR"],
+    complianceBadges: ["OCPP", "PCI-DSS"],
     solutions: [
-      "Offline-capable Android learning apps with Room sync",
-      "AI study assistants grounded in verified course material",
+      "Map-first Android EV apps with offline station caching",
+      "Edge telemetry ingestion & fleet operator portals",
+    ],
+    faqs: [],
+    relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[4]!],
+  },
+  {
+    slug: "saas-and-developer-tools",
+    title: "SaaS",
+    _updatedAt: "2026-12-07T00:00:00Z",
+    summary:
+      "High-velocity SEO silos, interactive ROI calculators, multi-tenant dashboards, and companion apps.",
+    challenges: [
+      "Slow client-heavy marketing pages inflating paid CAC",
+      "Engineering bottlenecks for every landing page launch",
+    ],
+    complianceBadges: ["SOC 2", "GDPR", "ISO 27001"],
+    solutions: [
+      "Sub-second Next.js App Router silos backed by Sanity CMS",
+      "Interactive ROI calculators and Turnstile-protected lead capture",
+    ],
+    faqs: [],
+    relatedServices: [SERVICE_REFS[1]!, SERVICE_REFS[4]!],
+  },
+  {
+    slug: "travel-and-hospitality",
+    title: "Travel",
+    _updatedAt: "2026-12-07T00:00:00Z",
+    summary:
+      "Booking engines, itinerary companion apps, dynamic pricing APIs, and AI travel concierges.",
+    challenges: [
+      "Aggregating GDS/hotel inventory with low search latency",
+      "Offline boarding passes & itinerary access for travelers",
+    ],
+    complianceBadges: ["PCI-DSS", "GDPR"],
+    solutions: [
+      "Edge-cached search APIs + AI itinerary assistants",
+      "Offline-first Kotlin travel companion apps",
+    ],
+    faqs: [],
+    relatedServices: [SERVICE_REFS[1]!, SERVICE_REFS[2]!],
+  },
+  {
+    slug: "media-and-ott",
+    title: "Entertainment",
+    _updatedAt: "2026-12-07T00:00:00Z",
+    summary:
+      "Streaming Android/TV apps, creator platforms, community feeds, and AI content recommendations.",
+    challenges: [
+      "Smooth 60fps media feeds and adaptive video playback",
+      "Preventing spam/bot abuse on UGC endpoints",
+    ],
+    complianceBadges: ["GDPR", "DRM-Ready"],
+    solutions: [
+      "Jetpack Compose Media3 video players with edge caching",
+      "Turnstile + rate-limited edge APIs for creator uploads",
+    ],
+    faqs: [],
+    relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[2]!],
+  },
+  {
+    slug: "on-demand-marketplaces",
+    title: "On-Demand",
+    _updatedAt: "2026-12-07T00:00:00Z",
+    summary:
+      "Hyper-local delivery apps, multi-vendor marketplaces, rider dispatch apps, and instant mobile checkout.",
+    challenges: [
+      "Coordinating buyer, merchant, and rider apps in real time",
+      "Scaling peak-hour traffic spikes with zero downtime",
+    ],
+    complianceBadges: ["PCI-DSS"],
+    solutions: [
+      "Dedicated Kotlin consumer & driver apps sharing one edge API",
+      "Cloudflare Workers serverless autoscaling at peak demand",
+    ],
+    faqs: [],
+    relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[4]!],
+  },
+  {
+    slug: "social-media-communities",
+    title: "Social Media",
+    _updatedAt: "2026-12-07T00:00:00Z",
+    summary:
+      "Real-time community feeds, chat & notifications, AI moderation, and creator monetization tools.",
+    challenges: [
+      "Low-latency feed pagination and media compression",
+      "Automated spam filtering and content safety",
+    ],
+    complianceBadges: ["GDPR", "Turnstile WAF"],
+    solutions: [
+      "WebSocket messaging + AI safety moderation pipelines",
+      "Fast Next.js web profiles + native Android sharing",
     ],
     faqs: [],
     relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[2]!],
   },
   {
     slug: "logistics-and-mobility",
-    title: "Logistics & Mobility",
+    title: "Logistics",
     _updatedAt: "2026-12-07T00:00:00Z",
     summary:
       "Fleet management dashboards, driver Android apps, route optimization, and real-time shipment telemetry.",
@@ -581,11 +659,29 @@ export const FALLBACK_INDUSTRIES: IndustryPageData[] = [
     relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[4]!],
   },
   {
-    slug: "real-estate-proptech",
-    title: "Real Estate & PropTech",
+    slug: "edtech-and-elearning",
+    title: "Education",
     _updatedAt: "2026-12-07T00:00:00Z",
     summary:
-      "Property marketplaces, geo-search portals, virtual tour hubs, and high-converting lead capture funnels.",
+      "Interactive LMS platforms, offline video study apps, AI tutoring copilots, and student analytics.",
+    challenges: [
+      "Reliable video & quiz playback on low-bandwidth mobile networks",
+      "Personalizing learning paths without heavy client bloat",
+    ],
+    complianceBadges: ["FERPA-Ready", "GDPR"],
+    solutions: [
+      "Offline-capable Android learning apps with Room sync",
+      "AI study assistants grounded in verified course material",
+    ],
+    faqs: [],
+    relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[2]!],
+  },
+  {
+    slug: "real-estate-proptech",
+    title: "Real Estate",
+    _updatedAt: "2026-12-07T00:00:00Z",
+    summary:
+      "Property marketplaces, geo-search portals, virtual tour hubs, and high-converting lead funnels.",
     challenges: [
       "Indexing thousands of dynamic listings cleanly for SEO",
       "Filtering map & media-heavy pages without hurting CLS/LCP",
@@ -599,40 +695,130 @@ export const FALLBACK_INDUSTRIES: IndustryPageData[] = [
     relatedServices: [SERVICE_REFS[1]!, SERVICE_REFS[3]!],
   },
   {
-    slug: "media-and-ott",
-    title: "Media, Social & OTT",
+    slug: "aviation-travel-tech",
+    title: "Aviation",
     _updatedAt: "2026-12-07T00:00:00Z",
     summary:
-      "Streaming Android apps, creator platforms, community feeds, and AI content recommendation engines.",
+      "Crew scheduling portals, passenger Android apps, maintenance checklists, and flight-ops dashboards.",
     challenges: [
-      "Smooth 60fps media feeds and adaptive video playback",
-      "Preventing spam/bot abuse on UGC endpoints",
+      "Offline reliability in hangars and low-connectivity tarmac zones",
+      "Strict role-based access control and audit logs",
     ],
-    complianceBadges: ["GDPR", "DRM-Ready"],
+    complianceBadges: ["ISO-Aligned", "SOC 2"],
     solutions: [
-      "Jetpack Compose Media3 video players with edge caching",
-      "Turnstile + rate-limited edge APIs for creator uploads",
+      "Offline-first Room databases with conflict resolution",
+      "Zero-trust API authentication and edge telemetry",
+    ],
+    faqs: [],
+    relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[4]!],
+  },
+  {
+    slug: "agriculture-agritech",
+    title: "Agriculture",
+    _updatedAt: "2026-12-07T00:00:00Z",
+    summary:
+      "Field scouting Android apps, IoT sensor dashboards, crop analytics, and supply-chain marketplaces.",
+    challenges: [
+      "Working reliably offline in remote rural areas",
+      "Visualizing satellite & sensor telemetry on mobile screens",
+    ],
+    complianceBadges: ["ISO-Aligned"],
+    solutions: [
+      "Offline-capable Android field apps with background sync",
+      "Edge analytics dashboards for agronomy teams",
     ],
     faqs: [],
     relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[2]!],
   },
   {
-    slug: "on-demand-marketplaces",
-    title: "On-Demand & FoodTech",
+    slug: "telecom-connectivity",
+    title: "Telecom",
     _updatedAt: "2026-12-07T00:00:00Z",
     summary:
-      "Hyper-local delivery apps, multi-vendor marketplaces, rider dispatch apps, and instant mobile checkout.",
+      "Self-care Android apps, eSIM onboarding, billing portals, and AI customer support agents.",
     challenges: [
-      "Coordinating buyer, merchant, and rider apps in real time",
-      "Scaling peak-hour traffic spikes with zero downtime",
+      "High-volume support tickets for plan & billing queries",
+      "Seamless eSIM activation and usage tracking",
     ],
-    complianceBadges: ["PCI-DSS"],
+    complianceBadges: ["GDPR", "SOC 2"],
     solutions: [
-      "Dedicated Kotlin consumer & driver apps sharing one edge API",
-      "Cloudflare Workers serverless autoscaling at peak demand",
+      "RAG support copilots reducing Tier-1 ticket volume",
+      "Fast self-service Next.js & Kotlin customer portals",
+    ],
+    faqs: [],
+    relatedServices: [SERVICE_REFS[2]!, SERVICE_REFS[1]!],
+  },
+  {
+    slug: "oil-and-gas-energy",
+    title: "Oil and Gas",
+    _updatedAt: "2026-12-07T00:00:00Z",
+    summary:
+      "Field safety inspection apps, asset telemetry portals, and predictive maintenance analytics.",
+    challenges: [
+      "Ruggedized offline inspection workflows in remote sites",
+      "Strict enterprise security and compliance reporting",
+    ],
+    complianceBadges: ["ISO 27001", "SOC 2"],
+    solutions: [
+      "Encrypted offline inspection Android apps",
+      "Real-time anomaly alerts & cloud compliance dashboards",
     ],
     faqs: [],
     relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[4]!],
+  },
+  {
+    slug: "automotive-connected-vehicles",
+    title: "Automotive",
+    _updatedAt: "2026-12-07T00:00:00Z",
+    summary:
+      "Android Automotive OS companions, dealer portals, service booking apps, and connected-car APIs.",
+    challenges: [
+      "Strict driver-distraction UI guidelines for Android Auto",
+      "Syncing dealer inventory and service schedules",
+    ],
+    complianceBadges: ["ISO-Aligned", "GDPR"],
+    solutions: [
+      "Car App Library compliant Android integrations",
+      "High-speed Next.js dealer & booking storefronts",
+    ],
+    faqs: [],
+    relatedServices: [SERVICE_REFS[0]!, SERVICE_REFS[1]!],
+  },
+  {
+    slug: "insurance-insurtech",
+    title: "Insurance",
+    _updatedAt: "2026-12-07T00:00:00Z",
+    summary:
+      "Digital claims filing apps, AI document extraction, quote calculators, and policy portals.",
+    challenges: [
+      "Manual claims processing slowing customer payouts",
+      "Protecting sensitive policyholder PII/PHI",
+    ],
+    complianceBadges: ["SOC 2", "HIPAA", "GDPR"],
+    solutions: [
+      "AI document OCR + automated claim triage workflows",
+      "Interactive quote calculators & Turnstile-protected portals",
+    ],
+    faqs: [],
+    relatedServices: [SERVICE_REFS[2]!, SERVICE_REFS[1]!],
+  },
+  {
+    slug: "manufacturing-industry-4",
+    title: "Manufacturing",
+    _updatedAt: "2026-12-07T00:00:00Z",
+    summary:
+      "Factory floor QA Android tablets, ERP integration APIs, inventory tracking, and predictive AI.",
+    challenges: [
+      "Integrating legacy ERP/MES systems with modern mobile UI",
+      "Real-time defect logging on the production floor",
+    ],
+    complianceBadges: ["ISO 27001", "SOC 2"],
+    solutions: [
+      "Custom ERP middleware & tablet-optimized Android apps",
+      "AI quality inspection & automated reporting pipelines",
+    ],
+    faqs: [],
+    relatedServices: [SERVICE_REFS[4]!, SERVICE_REFS[0]!],
   },
 ];
 
