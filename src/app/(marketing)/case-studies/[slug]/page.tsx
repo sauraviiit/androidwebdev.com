@@ -1,27 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  FALLBACK_CASE_STUDIES,
-  type CaseStudyItem,
-} from "@/lib/content/fallback";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { FALLBACK_CASE_STUDIES } from "@/lib/content/fallback";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { sanityFetch } from "@/sanity/lib/client";
-import { CASE_STUDY_BY_SLUG_QUERY } from "@/sanity/lib/queries";
+import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo/schema";
+import { getCaseStudyBySlug } from "@/sanity/lib/queries";
 
 export const revalidate = false;
 
 export async function generateStaticParams() {
   return FALLBACK_CASE_STUDIES.map((item) => ({ slug: item.slug }));
-}
-
-async function getCaseStudy(slug: string): Promise<CaseStudyItem | null> {
-  const cms = await sanityFetch<CaseStudyItem>({
-    query: CASE_STUDY_BY_SLUG_QUERY,
-    params: { slug },
-    tags: ["caseStudy", `caseStudy:${slug}`],
-  });
-  return cms ?? FALLBACK_CASE_STUDIES.find((c) => c.slug === slug) ?? null;
 }
 
 export async function generateMetadata({
@@ -30,13 +19,22 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const item = await getCaseStudy(slug);
-  if (!item) return buildMetadata({ title: "Case Study Not Found", description: "", noIndex: true });
+  const item = await getCaseStudyBySlug(slug);
+  if (!item) {
+    return buildMetadata({
+      title: "Case Study Not Found",
+      description: "",
+      path: `/case-studies/${slug}`,
+      seo: { noIndex: true },
+    });
+  }
 
   return buildMetadata({
     title: `${item.title} | AndroidWebDev`,
-    description: item.summary,
+    description: item.architectureSummary,
     path: `/case-studies/${item.slug}`,
+    silo: "Case Study",
+    seo: item.seo,
   });
 }
 
@@ -46,37 +44,73 @@ export default async function CaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = await getCaseStudy(slug);
+  const item = await getCaseStudyBySlug(slug);
   if (!item) notFound();
+
+  const path = `/case-studies/${item.slug}`;
 
   return (
     <article className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6">
+      <JsonLd
+        data={buildArticleSchema({
+          headline: item.title,
+          description: item.architectureSummary,
+          path,
+          updatedAt: item._updatedAt,
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Case Studies", path: "/#case-studies" },
+          { name: item.title, path },
+        ])}
+      />
+
       <Link
         href="/#case-studies"
         className="font-mono text-xs uppercase tracking-widest text-sky-400 hover:text-sky-300"
       >
         &larr; Case Studies
       </Link>
-      <p className="mt-4 font-mono text-xs text-slate-400">{item.clientType}</p>
+      <p className="mt-4 font-mono text-xs text-slate-400">
+        Client: {item.clientName}
+      </p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
         {item.title}
       </h1>
-      <p className="mt-4 text-lg font-medium text-emerald-300">{item.outcome}</p>
-      <p className="mt-4 text-base leading-relaxed text-slate-300">
-        {item.summary}
-      </p>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-3">
-        {item.metrics.map((m) => (
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        {item.roiMetrics.map((m) => (
           <div
             key={m.label}
             className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5"
           >
-            <p className="text-xs text-slate-400">{m.label}</p>
-            <p className="mt-1 text-2xl font-extrabold text-white">{m.value}</p>
+            <p className="text-3xl font-extrabold text-emerald-300">
+              {m.value}
+            </p>
+            <p className="mt-1 text-xs text-slate-400">{m.label}</p>
           </div>
         ))}
       </div>
+
+      <section className="mt-10 rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+        <h2 className="text-lg font-bold text-white">Architecture Summary</h2>
+        <p className="mt-3 text-base leading-relaxed text-slate-300">
+          {item.architectureSummary}
+        </p>
+      </section>
+
+      {item.testimonial ? (
+        <blockquote className="mt-8 rounded-2xl border border-emerald-400/25 bg-slate-900/60 p-6">
+          <p className="text-base italic text-slate-200">
+            &ldquo;{item.testimonial.quote}&rdquo;
+          </p>
+          <footer className="mt-3 font-mono text-xs text-emerald-300">
+            &mdash; {item.testimonial.author}, {item.testimonial.role}
+          </footer>
+        </blockquote>
+      ) : null}
     </article>
   );
 }

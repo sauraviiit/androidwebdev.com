@@ -1,99 +1,73 @@
 import type { Metadata } from "next";
+import type { SeoFields } from "@/lib/content/fallback";
+import { SITE_NAME, SITE_URL } from "@/lib/seo/schema";
+import { urlForImage } from "@/sanity/lib/client";
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://androidwebdev.com";
-
-export const SITE_NAME = "AndroidWebDev";
-
-interface BuildMetadataInput {
+interface BuildPageMetadataInput {
   title: string;
   description: string;
-  path?: string;
-  image?: string;
-  noIndex?: boolean;
+  path: string;
+  silo?: string;
+  seo?: SeoFields;
+}
+
+export function buildOgFallbackUrl(title: string, silo?: string): string {
+  const params = new URLSearchParams({ title });
+  if (silo) {
+    params.set("silo", silo);
+  }
+  return `${SITE_URL}/api/og?${params.toString()}`;
 }
 
 export function buildMetadata({
   title,
   description,
-  path = "/",
-  image,
-  noIndex = false,
-}: BuildMetadataInput): Metadata {
-  const canonical = `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+  path,
+  silo,
+  seo,
+}: BuildPageMetadataInput): Metadata {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const resolvedTitle = seo?.metaTitle || title;
+  const resolvedDescription = seo?.metaDescription || description;
+  const canonical = seo?.canonicalUrl || `${SITE_URL}${normalizedPath}`;
+  const noIndex = Boolean(seo?.noIndex);
+
+  const customOgUrl = seo?.ogImage
+    ? urlForImage(seo.ogImage)?.width(1200).height(630).url() ?? null
+    : null;
+  const ogImageUrl = customOgUrl || buildOgFallbackUrl(resolvedTitle, silo);
 
   return {
-    title,
-    description,
+    title: resolvedTitle,
+    description: resolvedDescription,
     metadataBase: new URL(SITE_URL),
     alternates: {
       canonical,
     },
-    robots: noIndex
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
+    robots: {
+      index: !noIndex,
+      follow: !noIndex,
+    },
     openGraph: {
-      title,
-      description,
+      title: resolvedTitle,
+      description: resolvedDescription,
       url: canonical,
       siteName: SITE_NAME,
       type: "website",
-      ...(image ? { images: [{ url: image, width: 1200, height: 630 }] } : {}),
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: resolvedTitle,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
-      ...(image ? { images: [image] } : {}),
+      title: resolvedTitle,
+      description: resolvedDescription,
+      images: [ogImageUrl],
     },
-  };
-}
-
-export function buildOrganizationJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: SITE_NAME,
-    url: SITE_URL,
-    description:
-      "Android & Modern Web Engineering Studio building Kotlin Android apps, Next.js platforms, and edge-native cloud backends.",
-    sameAs: ["https://github.com/sauraviiit/androidwebdev.com"],
-  };
-}
-
-export function buildServiceJsonLd(input: {
-  name: string;
-  description: string;
-  slug: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: input.name,
-    description: input.description,
-    provider: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
-    url: `${SITE_URL}/services/${input.slug}`,
-  };
-}
-
-export function buildFaqJsonLd(
-  faqs: ReadonlyArray<{ question: string; answer: string }>
-) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
   };
 }

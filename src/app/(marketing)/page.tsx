@@ -6,43 +6,37 @@ import {
   Zap,
 } from "lucide-react";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { CostEstimator } from "@/components/ui/CostEstimator";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { LeadForm } from "@/components/ui/LeadForm";
 import { TechTabs } from "@/components/ui/TechTabs";
+import { FALLBACK_FAQS } from "@/lib/content/fallback";
+import { buildFaqSchema } from "@/lib/seo/schema";
 import {
-  FALLBACK_CASE_STUDIES,
-  FALLBACK_FAQS,
-  FALLBACK_INDUSTRIES,
-  FALLBACK_POSTS,
-  FALLBACK_SERVICES,
-  type ServiceItem,
-} from "@/lib/content/fallback";
-import { buildFaqJsonLd } from "@/lib/seo/metadata";
-import { sanityFetch } from "@/sanity/lib/client";
-import { SERVICES_QUERY } from "@/sanity/lib/queries";
+  getCaseStudies,
+  getGuides,
+  getIndustries,
+  getPosts,
+  getServices,
+} from "@/sanity/lib/queries";
 
 export const revalidate = false;
 
 const SERVICE_ICONS = [Smartphone, Layers, Zap];
 
 export default async function HomePage() {
-  const cmsServices = await sanityFetch<ServiceItem[]>({
-    query: SERVICES_QUERY,
-    tags: ["service"],
-  });
-
-  const services =
-    cmsServices && cmsServices.length > 0 ? cmsServices : FALLBACK_SERVICES;
-
-  const faqJsonLd = buildFaqJsonLd(FALLBACK_FAQS);
+  const [services, industries, caseStudies, guides, posts] = await Promise.all([
+    getServices(),
+    getIndustries(),
+    getCaseStudies(),
+    getGuides(),
+    getPosts(),
+  ]);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={buildFaqSchema(FALLBACK_FAQS)} />
 
       {/* Hero Section */}
       <section className="py-16 sm:py-24">
@@ -104,21 +98,17 @@ export default async function HomePage() {
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
                 <span className="ml-2 font-mono text-xs text-slate-400">
-                  foundation.spec.json
+                  seo-silos.config.json
                 </span>
               </div>
               <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-slate-300">
                 <code>{`{
   "domain": "androidwebdev.com",
-  "frontend": "Next.js App Router (RSC + TS strict)",
-  "styling": "Tailwind + Radix UI + LazyMotion",
-  "cms": "Sanity.io + HMAC On-Demand ISR",
-  "edge": "Cloudflare Workers + Turnstile",
-  "budgets": {
-    "LCP": "< 1.8s",
-    "INP": "< 100ms",
-    "CLS": "< 0.05"
-  }
+  "silos": ["/services", "/industries", "/case-studies", "/guides", "/blog"],
+  "dedupe": "React.cache() + GROQ",
+  "schema": "schema-dts (XSS-safe JSON-LD)",
+  "og": "Sanity 1200x630 -> /api/og fallback",
+  "edge": "Cloudflare Workers + On-Demand ISR"
 }`}</code>
               </pre>
             </div>
@@ -154,7 +144,7 @@ export default async function HomePage() {
                       {service.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                      {service.summary}
+                      {service.hero.subheadline}
                     </p>
                   </div>
                   <Link
@@ -183,7 +173,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Industries & Case Studies */}
+      {/* Industries, Case Studies & Guides */}
       <section id="industries" className="scroll-reveal py-16">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
           <div>
@@ -191,19 +181,29 @@ export default async function HomePage() {
               Industry Verticals
             </p>
             <h2 className="mt-2 text-2xl font-bold text-white">
-              Domain-ready architectures
+              Compliance-ready domain architectures
             </h2>
             <div className="mt-6 space-y-4">
-              {FALLBACK_INDUSTRIES.map((industry) => (
+              {industries.map((industry) => (
                 <Link
                   key={industry.slug}
                   href={`/industries/${industry.slug}`}
                   className="block rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition hover:border-emerald-400/40"
                 >
-                  <h3 className="font-bold text-white">{industry.title}</h3>
-                  <p className="mt-1.5 text-sm text-slate-300">
-                    {industry.summary}
-                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-bold text-white">{industry.title}</h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {industry.complianceBadges.map((badge) => (
+                        <span
+                          key={badge}
+                          className="rounded-md border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300"
+                        >
+                          {badge}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="mt-2 text-sm text-slate-300">{industry.summary}</p>
                 </Link>
               ))}
             </div>
@@ -211,32 +211,52 @@ export default async function HomePage() {
 
           <div id="case-studies">
             <p className="font-mono text-xs uppercase tracking-widest text-sky-400">
-              Case Studies &amp; Engineering Notes
+              Proof &amp; Engineering Guides
             </p>
             <h2 className="mt-2 text-2xl font-bold text-white">
-              Measured production outcomes
+              Measured ROI &amp; technical deep-dives
             </h2>
-            <div className="mt-6 space-y-4">
-              {FALLBACK_CASE_STUDIES.map((cs) => (
+            <div id="guides" className="mt-6 space-y-4">
+              {caseStudies.map((cs) => (
                 <Link
                   key={cs.slug}
                   href={`/case-studies/${cs.slug}`}
                   className="block rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition hover:border-sky-400/40"
                 >
                   <span className="font-mono text-xs text-sky-300">
-                    {cs.clientType}
+                    Case Study &middot; {cs.clientName}
                   </span>
                   <h3 className="mt-1 font-bold text-white">{cs.title}</h3>
-                  <p className="mt-1.5 text-sm text-slate-300">{cs.outcome}</p>
+                  <div className="mt-3 flex flex-wrap gap-4 text-xs">
+                    {cs.roiMetrics.map((m) => (
+                      <span key={m.label} className="text-slate-300">
+                        <strong className="text-emerald-300">{m.value}</strong>{" "}
+                        {m.label}
+                      </span>
+                    ))}
+                  </div>
                 </Link>
               ))}
-              {FALLBACK_POSTS.map((post) => (
+              {guides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/guides/${guide.slug}`}
+                  className="block rounded-2xl border border-slate-800 bg-slate-900/50 p-5 transition hover:border-emerald-400/40"
+                >
+                  <span className="font-mono text-xs text-emerald-300">
+                    Guide &middot; {guide.readTime}
+                  </span>
+                  <h3 className="mt-1 font-bold text-white">{guide.title}</h3>
+                  <p className="mt-1.5 text-sm text-slate-300">{guide.excerpt}</p>
+                </Link>
+              ))}
+              {posts.map((post) => (
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
                   className="block rounded-2xl border border-slate-800 bg-slate-900/50 p-5 transition hover:border-emerald-400/40"
                 >
-                  <span className="font-mono text-xs text-emerald-300">
+                  <span className="font-mono text-xs text-slate-400">
                     Blog &middot; {post.readTime}
                   </span>
                   <h3 className="mt-1 font-bold text-white">{post.title}</h3>

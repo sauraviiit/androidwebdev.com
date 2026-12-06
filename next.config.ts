@@ -46,7 +46,46 @@ const baseSecurityHeaders = [
   },
 ];
 
+interface SanityRedirectDoc {
+  source?: string;
+  destination?: string;
+  isPermanent?: boolean;
+}
+
+async function fetchSanityRedirects() {
+  const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+  if (!projectId || !/^[a-z0-9-]+$/.test(projectId)) {
+    return [];
+  }
+
+  const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
+  const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2025-01-01";
+  const query = encodeURIComponent(
+    '*[_type == "redirect" && defined(source) && defined(destination)]{ source, destination, isPermanent }'
+  );
+  const url = `https://${projectId}.apicdn.sanity.io/v${apiVersion}/data/query/${dataset}?query=${query}`;
+
+  try {
+    const res = await fetch(url, { next: { revalidate: 300 } });
+    if (!res.ok) return [];
+    const json = (await res.json()) as { result?: SanityRedirectDoc[] };
+    return (json.result ?? [])
+      .filter(
+        (r): r is Required<Pick<SanityRedirectDoc, "source" | "destination">> & SanityRedirectDoc =>
+          Boolean(r.source?.startsWith("/") && r.destination)
+      )
+      .map((r) => ({
+        source: r.source,
+        destination: r.destination,
+        permanent: r.isPermanent ?? true,
+      }));
+  } catch {
+    return [];
+  }
+}
+
 const nextConfig: NextConfig = {
+  trailingSlash: false,
   images: {
     unoptimized: true,
     remotePatterns: [
@@ -55,6 +94,9 @@ const nextConfig: NextConfig = {
         hostname: "cdn.sanity.io",
       },
     ],
+  },
+  async redirects() {
+    return fetchSanityRedirects();
   },
   async headers() {
     return [

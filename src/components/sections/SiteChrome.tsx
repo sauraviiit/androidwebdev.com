@@ -30,11 +30,11 @@ export function SiteHeader() {
           <Link href="/#case-studies" className="transition hover:text-white">
             Case Studies
           </Link>
+          <Link href="/#guides" className="transition hover:text-white">
+            Guides
+          </Link>
           <Link href="/#estimator" className="transition hover:text-white">
             Estimator
-          </Link>
-          <Link href="/#faq" className="transition hover:text-white">
-            FAQ
           </Link>
           <Link
             href="/#contact"
@@ -72,10 +72,16 @@ export function SiteFooter() {
             Next.js Platforms
           </Link>
           <Link
+            href="/guides/nextjs-seo-silo-architecture"
+            className="transition hover:text-white"
+          >
+            SEO Guides
+          </Link>
+          <Link
             href="/blog/rsc-first-nextjs-on-cloudflare"
             className="transition hover:text-white"
           >
-            Engineering Blog
+            Blog
           </Link>
           <Link href="/studio" className="transition hover:text-white">
             Studio

@@ -1,7 +1,15 @@
 import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
-const ALLOWED_TYPES = new Set(["service", "industry", "caseStudy", "post"]);
+const ALLOWED_TYPES = new Set([
+  "servicePage",
+  "industryPage",
+  "caseStudy",
+  "guide",
+  "post",
+  "author",
+  "redirect",
+]);
 
 async function verifySanitySignature(
   rawBody: string,
@@ -10,7 +18,6 @@ async function verifySanitySignature(
 ): Promise<boolean> {
   if (!signatureHeader || !secret) return false;
 
-  // Sanity webhook header format: t=<timestamp>,v1=<base64url-hmac>
   const parts = Object.fromEntries(
     signatureHeader.split(",").map((segment) => {
       const [key, ...rest] = segment.split("=");
@@ -81,10 +88,7 @@ export async function POST(request: NextRequest) {
 
   const docType = body._type;
   if (!docType || !ALLOWED_TYPES.has(docType)) {
-    return NextResponse.json(
-      { ok: true, revalidated: [] },
-      { status: 200 }
-    );
+    return NextResponse.json({ ok: true, revalidated: [] }, { status: 200 });
   }
 
   const tags: string[] = [docType];
