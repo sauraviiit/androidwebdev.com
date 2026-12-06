@@ -1,5 +1,6 @@
 import { ArrowRight, ExternalLink, Sparkles } from "lucide-react";
 import Link from "next/link";
+import { CostCalculatorWidget } from "@/components/ui/CostCalculatorWidget";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { StickyToc, type TocHeading } from "@/components/ui/StickyToc";
 import type { CostGuideData } from "@/lib/content/cost-guides";
@@ -232,12 +233,15 @@ export function CostGuideTemplate({ guide }: { guide: CostGuideData }) {
                 </p>
               </div>
               <Link
-                href={guide.midPageCta.href}
+                href="/cost-calculator"
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300"
               >
                 {guide.midPageCta.buttonLabel}
                 <ArrowRight className="h-4 w-4" />
               </Link>
+            </div>
+            <div className="mt-6">
+              <CostCalculatorWidget compact syncUrl={false} />
             </div>
           </div>
 

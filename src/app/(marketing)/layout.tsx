@@ -1,5 +1,6 @@
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SiteFooter, SiteHeader } from "@/components/sections/SiteChrome";
+import { AttributionTracker } from "@/lib/hooks/useAttribution";
 
 export default function MarketingLayout({
   children,
@@ -8,6 +9,7 @@ export default function MarketingLayout({
 }) {
   return (
     <MotionProvider>
+      <AttributionTracker />
       <div className="relative flex min-h-screen flex-col">
         <div
           aria-hidden="true"

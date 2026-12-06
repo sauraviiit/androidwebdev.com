@@ -4,13 +4,14 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { GlobalCtaDrawer } from "@/components/ui/GlobalCtaDrawer";
 
 const NAV_ITEMS = [
   { label: "Services", href: "/#services" },
   { label: "Industries", href: "/#industries" },
   { label: "Case Studies", href: "/#case-studies" },
   { label: "Cost Guides", href: "/#cost-guides" },
-  { label: "Estimator", href: "/#estimator" },
+  { label: "Cost Calculator", href: "/cost-calculator" },
   { label: "FAQ", href: "/#faq" },
 ];
 
@@ -58,13 +59,7 @@ export function NavDrawer() {
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/#contact"
-              onClick={() => setOpen(false)}
-              className="mt-3 inline-flex items-center justify-center rounded-xl bg-emerald-400 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-300"
-            >
-              Start a Project
-            </Link>
+            <GlobalCtaDrawer className="mt-3 inline-flex items-center justify-center rounded-xl bg-emerald-400 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-300" />
           </nav>
         </Dialog.Content>
       </Dialog.Portal>

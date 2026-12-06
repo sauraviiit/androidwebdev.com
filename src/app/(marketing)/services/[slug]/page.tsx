@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { CostCalculatorWidget } from "@/components/ui/CostCalculatorWidget";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { FALLBACK_SERVICES } from "@/lib/content/fallback";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -142,6 +143,13 @@ export default async function ServiceDetailPage({
           <FaqAccordion items={service.faqs} />
         </section>
       ) : null}
+
+      <section className="mt-14">
+        <h2 className="mb-4 text-2xl font-bold text-white">
+          Estimate Your {service.title} Scope
+        </h2>
+        <CostCalculatorWidget compact syncUrl={false} />
+      </section>
     </article>
   );
 }

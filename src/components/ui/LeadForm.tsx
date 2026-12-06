@@ -1,62 +1,92 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
+import { CalBookingEmbed } from "@/components/ui/CalBookingEmbed";
+import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
+import { useAttribution } from "@/lib/hooks/useAttribution";
+import { BUDGET_TIERS, type BudgetTier } from "@/lib/pricing-engine";
 
-export function LeadForm() {
+export function LeadForm({
+  onSuccess,
+}: {
+  onSuccess?: () => void;
+}) {
   const [submitting, setSubmitting] = useState(false);
-  const [status, setStatus] = useState<{ ok: boolean; message: string } | null>(
-    null
-  );
+  const [submittedLead, setSubmittedLead] = useState<{
+    name: string;
+    email: string;
+  } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const getAttribution = useAttribution();
+
+  const handleTurnstile = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitting(true);
-    setStatus(null);
+    setError(null);
 
     const form = event.currentTarget;
     const data = new FormData(form);
 
-    const payload = {
-      name: String(data.get("name") || ""),
-      email: String(data.get("email") || ""),
-      projectType: String(data.get("projectType") || ""),
-      budget: String(data.get("budget") || ""),
-      details: String(data.get("details") || ""),
-    };
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const budgetTier = String(data.get("budgetTier") || "$25K-$50K") as BudgetTier;
+    const projectType = String(data.get("projectType") || "Android + Next.js Web");
+    const details = String(data.get("details") || "").trim();
+    const includeNda = Boolean(data.get("includeNda"));
 
     try {
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          name,
+          email,
+          budgetTier,
+          projectType,
+          details,
+          includeNda,
+          turnstileToken,
+          attribution: getAttribution(),
+        }),
       });
       const json = (await response.json()) as {
         ok?: boolean;
-        message?: string;
         error?: string;
       };
 
       if (!response.ok || !json.ok) {
-        setStatus({
-          ok: false,
-          message: json.error || "Could not submit brief. Please try again.",
-        });
+        setError(json.error || "Could not submit brief. Please try again.");
       } else {
-        setStatus({
-          ok: true,
-          message:
-            json.message || "Project brief received! We will respond shortly.",
-        });
+        setSubmittedLead({ name, email });
         form.reset();
+        onSuccess?.();
       }
     } catch {
-      setStatus({
-        ok: false,
-        message: "Network error while submitting brief. Please retry.",
-      });
+      setError("Network error while submitting brief. Please retry.");
     } finally {
       setSubmitting(false);
     }
+  }
+
+  if (submittedLead) {
+    return (
+      <div>
+        <div className="rounded-2xl border border-emerald-400/35 bg-emerald-400/10 p-4 text-sm text-emerald-200">
+          Thanks, <strong>{submittedLead.name}</strong>! Your brief and scope
+          priority are queued. Pick a 15-minute slot below to meet our lead
+          architect immediately.
+        </div>
+        <CalBookingEmbed
+          clientName={submittedLead.name}
+          clientEmail={submittedLead.email}
+        />
+      </div>
+    );
   }
 
   return (
@@ -94,19 +124,24 @@ export function LeadForm() {
           >
             <option value="Android + Next.js Web">Android + Next.js Web</option>
             <option value="Native Android App">Native Android App</option>
-            <option value="Next.js + Sanity Platform">Next.js + Sanity Platform</option>
-            <option value="Edge API & Performance Audit">Edge API &amp; Performance Audit</option>
+            <option value="SaaS Platform">SaaS Platform</option>
+            <option value="AI Agent / RAG System">AI Agent / RAG System</option>
           </select>
         </label>
         <label className="grid gap-1.5 text-sm">
-          <span className="font-medium text-slate-300">Target Budget</span>
+          <span className="font-medium text-slate-300">
+            Qualified Budget Tier
+          </span>
           <select
-            name="budget"
+            name="budgetTier"
+            defaultValue="$25K-$50K"
             className="rounded-xl border border-slate-800 bg-slate-950/90 px-3.5 py-2.5 text-slate-100 focus:border-emerald-400 focus:outline-none"
           >
-            <option value="$2.5k – $5k">$2.5k – $5k</option>
-            <option value="$5k – $12k">$5k – $12k</option>
-            <option value="$12k+">$12k+</option>
+            {BUDGET_TIERS.map((tier) => (
+              <option key={tier} value={tier}>
+                {tier}
+              </option>
+            ))}
           </select>
         </label>
       </div>
@@ -118,28 +153,34 @@ export function LeadForm() {
           rows={3}
           required
           minLength={10}
-          placeholder="Tell us about your app or web platform goals, timeline, and key integrations..."
+          placeholder="Tell us about your app or web platform goals, compliance needs, and target launch window..."
           className="rounded-xl border border-slate-800 bg-slate-950/90 px-3.5 py-2.5 text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none"
         />
       </label>
+
+      <label className="flex cursor-pointer items-center gap-2.5 text-xs text-slate-300">
+        <input
+          type="checkbox"
+          name="includeNda"
+          defaultChecked
+          className="h-4 w-4 accent-emerald-400"
+        />
+        <span>Include Signed NDA &amp; Itemized Architecture Breakdown</span>
+      </label>
+
+      <TurnstileWidget onToken={handleTurnstile} />
 
       <button
         type="submit"
         disabled={submitting}
         className="inline-flex w-full items-center justify-center rounded-xl bg-emerald-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {submitting ? "Sending Brief..." : "Submit Project Brief"}
+        {submitting ? "Sending Brief..." : "Submit Brief & Book Discovery Call"}
       </button>
 
-      {status ? (
-        <p
-          role="status"
-          aria-live="polite"
-          className={`text-sm font-medium ${
-            status.ok ? "text-emerald-300" : "text-rose-400"
-          }`}
-        >
-          {status.message}
+      {error ? (
+        <p role="status" aria-live="polite" className="text-sm font-medium text-rose-400">
+          {error}
         </p>
       ) : null}
     </form>

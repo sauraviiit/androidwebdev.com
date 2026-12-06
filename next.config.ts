@@ -7,12 +7,12 @@ const withBundleAnalyzer = bundleAnalyzer({
 
 const marketingCsp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com",
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://app.cal.com https://cal.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://cdn.sanity.io",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.sanity.io https://challenges.cloudflare.com https://www.google-analytics.com",
-  "frame-src https://challenges.cloudflare.com",
+  "connect-src 'self' https://*.sanity.io https://challenges.cloudflare.com https://www.google-analytics.com https://app.cal.com https://cal.com",
+  "frame-src https://challenges.cloudflare.com https://app.cal.com https://cal.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

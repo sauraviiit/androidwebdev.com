@@ -17,12 +17,20 @@ const ROUTE_MAP: Record<
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const docs = await getSitemapDocuments();
 
-  const homeEntry: MetadataRoute.Sitemap[number] = {
-    url: `${SITE_URL}/`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 1,
-  };
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE_URL}/`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: `${SITE_URL}/cost-calculator`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+  ];
 
   const docEntries: MetadataRoute.Sitemap = docs.map((doc) => {
     const config = ROUTE_MAP[doc._type];
@@ -34,5 +42,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  return [homeEntry, ...docEntries];
+  return [...staticRoutes, ...docEntries];
 }

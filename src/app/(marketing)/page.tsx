@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CostEstimator } from "@/components/ui/CostEstimator";
+import { CostCalculatorWidget } from "@/components/ui/CostCalculatorWidget";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { LeadForm } from "@/components/ui/LeadForm";
 import { TechTabs } from "@/components/ui/TechTabs";
@@ -315,18 +315,26 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Interactive Scope Estimator */}
+      {/* Interactive 5-Step App / AI Cost Calculator */}
       <section id="estimator" className="scroll-reveal py-16">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <div className="mb-8 max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">
-              Interactive Estimator
-            </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
-              Plan your Android &amp; Next.js build scope
-            </h2>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">
+                5-Step Cost Calculator
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
+                Calculate your Android, Web, SaaS, or AI Agent build cost
+              </h2>
+            </div>
+            <Link
+              href="/cost-calculator"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-300 hover:text-emerald-200"
+            >
+              Open Fullscreen Calculator <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <CostEstimator />
+          <CostCalculatorWidget compact syncUrl={false} />
         </div>
       </section>
 

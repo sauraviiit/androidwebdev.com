@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GlobalCtaDrawer } from "@/components/ui/GlobalCtaDrawer";
 import { NavDrawer } from "@/components/ui/NavDrawer";
 
 export function SiteHeader() {
@@ -27,21 +28,13 @@ export function SiteHeader() {
           <Link href="/#industries" className="transition hover:text-white">
             Industries
           </Link>
-          <Link href="/#case-studies" className="transition hover:text-white">
-            Case Studies
-          </Link>
           <Link href="/#cost-guides" className="transition hover:text-white">
             Cost Guides
           </Link>
-          <Link href="/#estimator" className="transition hover:text-white">
-            Estimator
+          <Link href="/cost-calculator" className="transition hover:text-white">
+            Calculator
           </Link>
-          <Link
-            href="/#contact"
-            className="rounded-xl bg-emerald-400 px-4 py-2 font-semibold text-slate-950 transition hover:bg-emerald-300"
-          >
-            Start a Project
-          </Link>
+          <GlobalCtaDrawer />
         </nav>
 
         <NavDrawer />
@@ -70,6 +63,12 @@ export function SiteFooter() {
             className="transition hover:text-white"
           >
             Next.js Platforms
+          </Link>
+          <Link
+            href="/cost-calculator"
+            className="transition hover:text-white"
+          >
+            Cost Calculator
           </Link>
           <Link
             href="/cost-to-build/fintech-telemedicine-app-2027"
