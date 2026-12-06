@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FALLBACK_CASE_STUDIES } from "@/lib/content/fallback";
+import { resolveMedia } from "@/lib/media/registry";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo/schema";
-import { getCaseStudyBySlug } from "@/sanity/lib/queries";
+import { getCaseStudyBySlug, getSiteMedia } from "@/sanity/lib/queries";
 
 export const revalidate = false;
 
@@ -44,10 +46,14 @@ export default async function CaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = await getCaseStudyBySlug(slug);
+  const [item, siteMedia] = await Promise.all([
+    getCaseStudyBySlug(slug),
+    getSiteMedia(),
+  ]);
   if (!item) notFound();
 
   const path = `/case-studies/${item.slug}`;
+  const media = resolveMedia(item.mediaKey ?? "projectFintech", siteMedia);
 
   return (
     <article className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6">
@@ -74,11 +80,22 @@ export default async function CaseStudyPage({
         &larr; Case Studies
       </Link>
       <p className="mt-4 font-mono text-xs text-slate-400">
-        Client: {item.clientName}
+        {item.clientName}
       </p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
         {item.title}
       </h1>
+
+      <div className="mt-8 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
+        <Image
+          src={media.src}
+          alt={media.alt}
+          width={media.width}
+          height={media.height}
+          priority
+          className="h-auto w-full object-cover"
+        />
+      </div>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {item.roiMetrics.map((m) => (

@@ -425,6 +425,50 @@ export const costGuideSchema = defineType({
   ],
 });
 
+export const siteMediaSchema = defineType({
+  name: "siteMedia",
+  title: "Site Media Manager (Single Place)",
+  type: "document",
+  fields: [
+    defineField({
+      name: "title",
+      title: "Label",
+      type: "string",
+      initialValue: "Global Media Assets",
+    }),
+    defineField({
+      name: "heroShowcase",
+      title: "Hero Showcase Visual (960x640)",
+      type: "image",
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: "aiLabVisual",
+      title: "AI Lab Visual (800x500)",
+      type: "image",
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: "projectFintech",
+      title: "FinTech Case Study Image (800x500)",
+      type: "image",
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: "projectHealth",
+      title: "Healthcare AI Case Study Image (800x500)",
+      type: "image",
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: "projectCommerce",
+      title: "Commerce Case Study Image (800x500)",
+      type: "image",
+      options: { hotspot: true },
+    }),
+  ],
+});
+
 export const redirectSchema = defineType({
   name: "redirect",
   title: "CMS Redirect",

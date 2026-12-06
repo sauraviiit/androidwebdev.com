@@ -9,6 +9,7 @@ const ALLOWED_TYPES = new Set([
   "costGuide",
   "post",
   "author",
+  "siteMedia",
   "redirect",
 ]);
 

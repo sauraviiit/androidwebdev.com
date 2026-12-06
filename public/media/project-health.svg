@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="24" fill="#09101E"/>
+  <circle cx="140" cy="400" r="160" fill="#38BDF8" fill-opacity="0.14"/>
+  <rect x="48" y="48" width="704" height="404" rx="20" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+  <text x="84" y="102" fill="#38BDF8" font-family="monospace" font-size="14" font-weight="700">HEALTHCARE AI &amp; TELEMEDICINE</text>
+  <text x="84" y="142" fill="#F8FAFC" font-family="sans-serif" font-size="28" font-weight="800">HIPAA Triage &amp; Video Consults</text>
+  <rect x="84" y="180" width="632" height="106" rx="16" fill="#070B14" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <text x="112" y="222" fill="#6EE7B7" font-family="monospace" font-size="13">BAA LLM GUARDRAILS + PII REDACTION</text>
+  <text x="112" y="256" fill="#E2E8F0" font-family="sans-serif" font-size="20" font-weight="700">43% Faster Patient Intake &amp; Routing</text>
+  <rect x="84" y="308" width="302" height="96" rx="16" fill="#070B14" stroke="#1E293B"/>
+  <text x="110" y="348" fill="#38BDF8" font-family="sans-serif" font-size="22" font-weight="800">HIPAA + SOC 2</text>
+  <text x="110" y="376" fill="#94A3B8" font-family="sans-serif" font-size="13">Zero-Retention Audit Logging</text>
+  <rect x="414" y="308" width="302" height="96" rx="16" fill="#070B14" stroke="#1E293B"/>
+  <text x="440" y="348" fill="#3DDC84" font-family="sans-serif" font-size="22" font-weight="800">HL7 / FHIR Sync</text>
+  <text x="440" y="376" fill="#94A3B8" font-family="sans-serif" font-size="13">Android + Next.js Clinician Portal</text>
+</svg>

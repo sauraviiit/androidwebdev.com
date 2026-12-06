@@ -15,6 +15,7 @@ import {
   type IndustryPageData,
   type ServicePageData,
 } from "@/lib/content/fallback";
+import type { SanityMediaOverrides } from "@/lib/media/registry";
 import { sanityFetch } from "./client";
 
 const SEO_PROJECTION = `
@@ -252,6 +253,25 @@ export const SITEMAP_QUERY = groq`
     _updatedAt
   }
 `;
+
+export const SITE_MEDIA_QUERY = groq`
+  *[_type == "siteMedia"][0] {
+    heroShowcase,
+    aiLabVisual,
+    projectFintech,
+    projectHealth,
+    projectCommerce
+  }
+`;
+
+export const getSiteMedia = cache(
+  async (): Promise<SanityMediaOverrides | null> => {
+    return sanityFetch<SanityMediaOverrides>({
+      query: SITE_MEDIA_QUERY,
+      tags: ["siteMedia"],
+    });
+  }
+);
 
 export const getServices = cache(async (): Promise<ServicePageData[]> => {
   const cms = await sanityFetch<ServicePageData[]>({

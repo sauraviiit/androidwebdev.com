@@ -17,6 +17,7 @@ import {
   postSchema,
   redirectSchema,
   servicePageSchema,
+  siteMediaSchema,
 } from "./documents";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
@@ -28,6 +29,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   featureMatrixRowSchema,
   guideSectionSchema,
   authorSchema,
+  siteMediaSchema,
   servicePageSchema,
   industryPageSchema,
   caseStudySchema,
