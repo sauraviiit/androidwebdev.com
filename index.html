@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AndroidWebDev — Android Apps &amp; Modern Web Engineering</title>
+  <meta
+    name="description"
+    content="AndroidWebDev designs, builds, and ships high-performance Android apps, modern web applications, and scalable cloud backends."
+  />
+  <meta property="og:title" content="AndroidWebDev — Android &amp; Web Development" />
+  <meta
+    property="og:description"
+    content="High-craft Android applications, fast web platforms, and full-stack product engineering."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://androidwebdev.com" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cpath d='M20 42L12 32l8-10M44 22l8 10-8 10M35 18l-6 28' stroke='%233ddc84' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="AndroidWebDev Home">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-text">Android<span>WebDev</span></span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#process">Process</a>
+        <a href="#contact" class="btn btn-sm btn-primary">Start a Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            Available for Android &amp; Web Projects
+          </div>
+          <h1>
+            Android Apps &amp; Web Platforms,
+            <span class="gradient-text">Built to Ship.</span>
+          </h1>
+          <p class="hero-lead">
+            From native Kotlin &amp; Jetpack Compose mobile apps to blazing-fast web
+            interfaces and cloud APIs, we turn product ideas into reliable software.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Let&rsquo;s Build Together</a>
+            <a href="#services" class="btn btn-ghost">Explore Services</a>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt>Native Android</dt>
+              <dd>Kotlin &amp; Compose</dd>
+            </div>
+            <div>
+              <dt>Modern Web</dt>
+              <dd>React, Next.js &amp; Edge</dd>
+            </div>
+            <div>
+              <dt>End-to-End</dt>
+              <dd>Design to Play Store</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-card" aria-label="Engineering overview">
+          <div class="window-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="window-title">androidwebdev.com — stack.json</span>
+          </div>
+          <pre class="code-preview"><code>{
+  <span class="key">"studio"</span>: <span class="str">"AndroidWebDev"</span>,
+  <span class="key">"focus"</span>: [
+    <span class="str">"Android (Kotlin, Jetpack Compose)"</span>,
+    <span class="str">"Web Apps (TypeScript, React, Next.js)"</span>,
+    <span class="str">"APIs &amp; Edge (Node, Cloudflare, REST)"</span>
+  ],
+  <span class="key">"standards"</span>: {
+    <span class="key">"performance"</span>: <span class="str">"60fps / Core Web Vitals"</span>,
+    <span class="key">"architecture"</span>: <span class="str">"Clean &amp; Modular"</span>,
+    <span class="key">"delivery"</span>: <span class="str">"CI/CD + Automated Testing"</span>
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Capabilities</p>
+          <h2>Everything needed to launch on mobile and web</h2>
+          <p class="section-sub">
+            Focused engineering across the full product lifecycle without agency bloat.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="7" y="2" width="10" height="20" rx="2.5" />
+                <path d="M11 18h2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Android Development</h3>
+            <p>
+              Native Android apps crafted with Kotlin, Jetpack Compose, Material 3,
+              offline-first Room caching, and smooth Play Store deployment.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <path d="M8 21h8M12 18v3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Web Applications</h3>
+            <p>
+              Responsive landing pages, SaaS dashboards, and full-stack web apps built
+              with clean HTML/CSS, TypeScript, React, and Next.js.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>APIs &amp; Cloud Backend</h3>
+            <p>
+              Secure REST/GraphQL backends, authentication, database design, and
+              global edge hosting on Cloudflare and modern cloud platforms.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Performance &amp; Maintenance</h3>
+            <p>
+              App size optimization, crash diagnostics, Core Web Vitals tuning,
+              and ongoing feature updates as your user base grows.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Tech Stack</p>
+          <h2>Modern tools chosen for long-term reliability</h2>
+        </div>
+
+        <div class="stack-tabs" role="tablist" aria-label="Technology categories">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="android">
+            Android
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="web">
+            Web Frontend
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="backend">
+            Backend &amp; Cloud
+          </button>
+        </div>
+
+        <div class="stack-panel active" data-panel="android">
+          <ul class="chip-list">
+            <li>Kotlin</li>
+            <li>Jetpack Compose</li>
+            <li>Coroutines &amp; Flow</li>
+            <li>Hilt / Dependency Injection</li>
+            <li>Room &amp; DataStore</li>
+            <li>Retrofit / Ktor</li>
+            <li>Firebase &amp; Push Notifications</li>
+            <li>Play Console Releases</li>
+          </ul>
+        </div>
+
+        <div class="stack-panel" data-panel="web">
+          <ul class="chip-list">
+            <li>TypeScript</li>
+            <li>React &amp; Next.js</li>
+            <li>Modern CSS / Tailwind</li>
+            <li>Progressive Web Apps</li>
+            <li>REST &amp; WebSockets</li>
+            <li>SEO &amp; Accessibility</li>
+            <li>Core Web Vitals</li>
+            <li>GitHub Pages / Vercel</li>
+          </ul>
+        </div>
+
+        <div class="stack-panel" data-panel="backend">
+          <ul class="chip-list">
+            <li>Node.js &amp; Express</li>
+            <li>Python / FastAPI</li>
+            <li>Cloudflare Workers &amp; DNS</li>
+            <li>PostgreSQL &amp; SQLite</li>
+            <li>Redis Caching</li>
+            <li>OAuth2 / JWT Auth</li>
+            <li>Docker</li>
+            <li>GitHub Actions CI/CD</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How We Work</p>
+          <h2>From idea to production in three clear phases</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Scope &amp; Architecture</h3>
+            <p>
+              Define core user flows, technical stack, milestones, and a clean
+              UI blueprint before writing production code.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Iterative Builds</h3>
+            <p>
+              Weekly playable APK builds and live web preview links so you can test
+              every feature early and refine quickly.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Launch &amp; Support</h3>
+            <p>
+              Store submission, domain &amp; SSL setup, analytics, and post-launch
+              monitoring to keep everything running smoothly.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-copy">
+            <p class="eyebrow">Get In Touch</p>
+            <h2>Have an app or website in mind?</h2>
+            <p>
+              Share a quick overview of what you want to build. We&rsquo;ll reply
+              with a clear plan, timeline, and next steps.
+            </p>
+            <div class="contact-meta">
+              <span>Domain: <strong>androidwebdev.com</strong></span>
+              <button type="button" class="copy-btn" id="copy-domain-btn">
+                Copy URL
+              </button>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <label>
+              <span>Your Name</span>
+              <input type="text" name="name" placeholder="Saurav Kumar" required />
+            </label>
+            <label>
+              <span>Email Address</span>
+              <input type="email" name="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              <span>Project Type</span>
+              <select name="type">
+                <option value="Android App">Android App</option>
+                <option value="Web Application / Landing Page">Web Application / Landing Page</option>
+                <option value="Android + Web Full Stack">Android + Web Full Stack</option>
+                <option value="Consulting / Optimization">Consulting / Optimization</option>
+              </select>
+            </label>
+            <label>
+              <span>Brief Details</span>
+              <textarea
+                name="message"
+                rows="3"
+                placeholder="Tell us about your idea, timeline, or goals..."
+                required
+              ></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">
+              Prepare Project Brief
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> AndroidWebDev. Built for speed &amp; clarity.</p>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
