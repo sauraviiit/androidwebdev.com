@@ -10,6 +10,7 @@ const ROUTE_MAP: Record<
   industryPage: { prefix: "/industries", priority: 0.9, changeFrequency: "weekly" },
   caseStudy: { prefix: "/case-studies", priority: 0.8, changeFrequency: "monthly" },
   guide: { prefix: "/guides", priority: 0.8, changeFrequency: "monthly" },
+  costGuide: { prefix: "/cost-to-build", priority: 0.8, changeFrequency: "monthly" },
   post: { prefix: "/blog", priority: 0.7, changeFrequency: "monthly" },
 };
 

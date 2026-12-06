@@ -16,6 +16,7 @@ export interface AuthorProfile {
   slug: string;
   role: string;
   bio: string;
+  linkedinUrl?: string;
   sameAs?: string[];
 }
 
@@ -99,7 +100,8 @@ export const DEFAULT_AUTHOR: AuthorProfile = {
   slug: "saurav-kumar",
   role: "Principal Android & Next.js Architect",
   bio: "Designs Kotlin Jetpack Compose apps, RSC-first Next.js platforms, and Cloudflare edge architectures.",
-  sameAs: ["https://github.com/sauraviiit"],
+  linkedinUrl: "https://www.linkedin.com/in/sauraviiit/",
+  sameAs: ["https://github.com/sauraviiit", "https://www.linkedin.com/in/sauraviiit/"],
 };
 
 export const FALLBACK_CASE_STUDIES: CaseStudyData[] = [

@@ -1,6 +1,10 @@
 import { groq } from "next-sanity";
 import { cache } from "react";
 import {
+  FALLBACK_COST_GUIDES,
+  type CostGuideData,
+} from "@/lib/content/cost-guides";
+import {
   FALLBACK_CASE_STUDIES,
   FALLBACK_GUIDES,
   FALLBACK_INDUSTRIES,
@@ -141,6 +145,7 @@ const ARTICLE_PROJECTION = `
     "slug": slug.current,
     role,
     bio,
+    linkedinUrl,
     sameAs
   },
   ctaService-> {
@@ -163,6 +168,61 @@ export const GUIDE_BY_SLUG_QUERY = groq`
   }
 `;
 
+const COST_GUIDE_PROJECTION = `
+  "slug": slug.current,
+  title,
+  _updatedAt,
+  publishedAt,
+  readTime,
+  funnelStage,
+  targetKeyword,
+  h1Headline,
+  quickAnswerSummary,
+  costTable,
+  featureMatrix[] {
+    capability,
+    coreScope,
+    advancedAiScope,
+    recommendedStack,
+    "recommendedServiceSlug": recommendedService->slug.current
+  },
+  sections,
+  midPageCta,
+  faqs,
+  author-> {
+    name,
+    "slug": slug.current,
+    role,
+    bio,
+    linkedinUrl,
+    sameAs
+  },
+  relatedCaseStudy-> {
+    "slug": slug.current,
+    title,
+    clientName,
+    roiMetrics
+  },
+  ctaService-> {
+    "slug": slug.current,
+    title,
+    hero
+  },
+  ${SEO_PROJECTION}
+`;
+
+export const COST_GUIDES_QUERY = groq`
+  *[_type == "costGuide"] | order(publishedAt desc) {
+    ${COST_GUIDE_PROJECTION}
+  }
+`;
+
+export const COST_GUIDE_BY_SLUG_QUERY = groq`
+  *[_type == "costGuide" && slug.current == $slug][0] {
+    ${COST_GUIDE_PROJECTION}
+  }
+`;
+
 export const POSTS_QUERY = groq`
   *[_type == "post"] | order(publishedAt desc) {
     ${ARTICLE_PROJECTION}
@@ -176,14 +236,14 @@ export const POST_BY_SLUG_QUERY = groq`
 `;
 
 export interface SitemapDoc {
-  _type: "servicePage" | "industryPage" | "caseStudy" | "guide" | "post";
+  _type: "servicePage" | "industryPage" | "caseStudy" | "guide" | "costGuide" | "post";
   slug: string;
   _updatedAt: string;
 }
 
 export const SITEMAP_QUERY = groq`
   *[
-    _type in ["servicePage", "industryPage", "caseStudy", "guide", "post"]
+    _type in ["servicePage", "industryPage", "caseStudy", "guide", "costGuide", "post"]
     && defined(slug.current)
     && seo.noIndex != true
   ] {
@@ -269,6 +329,25 @@ export const getGuideBySlug = cache(
   }
 );
 
+export const getCostGuides = cache(async (): Promise<CostGuideData[]> => {
+  const cms = await sanityFetch<CostGuideData[]>({
+    query: COST_GUIDES_QUERY,
+    tags: ["costGuide"],
+  });
+  return cms && cms.length > 0 ? cms : FALLBACK_COST_GUIDES;
+});
+
+export const getCostGuideBySlug = cache(
+  async (slug: string): Promise<CostGuideData | null> => {
+    const cms = await sanityFetch<CostGuideData>({
+      query: COST_GUIDE_BY_SLUG_QUERY,
+      params: { slug },
+      tags: ["costGuide", `costGuide:${slug}`],
+    });
+    return cms ?? FALLBACK_COST_GUIDES.find((c) => c.slug === slug) ?? null;
+  }
+);
+
 export const getPosts = cache(async (): Promise<ArticleData[]> => {
   const cms = await sanityFetch<ArticleData[]>({
     query: POSTS_QUERY,
@@ -291,7 +370,14 @@ export const getPostBySlug = cache(
 export const getSitemapDocuments = cache(async (): Promise<SitemapDoc[]> => {
   const cms = await sanityFetch<SitemapDoc[]>({
     query: SITEMAP_QUERY,
-    tags: ["servicePage", "industryPage", "caseStudy", "guide", "post"],
+    tags: [
+      "servicePage",
+      "industryPage",
+      "caseStudy",
+      "guide",
+      "costGuide",
+      "post",
+    ],
   });
   if (cms && cms.length > 0) {
     return cms;
@@ -317,6 +403,11 @@ export const getSitemapDocuments = cache(async (): Promise<SitemapDoc[]> => {
       _type: "guide" as const,
       slug: g.slug,
       _updatedAt: g._updatedAt,
+    })),
+    ...FALLBACK_COST_GUIDES.filter((cg) => !cg.seo?.noIndex).map((cg) => ({
+      _type: "costGuide" as const,
+      slug: cg.slug,
+      _updatedAt: cg._updatedAt,
     })),
     ...FALLBACK_POSTS.filter((p) => !p.seo?.noIndex).map((p) => ({
       _type: "post" as const,

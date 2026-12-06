@@ -1,13 +1,17 @@
 import type { SchemaTypeDefinition } from "sanity";
 import {
+  costTierSchema,
   ctaSchema,
   faqSchema,
+  featureMatrixRowSchema,
+  guideSectionSchema,
   roiMetricSchema,
   seoSchema,
 } from "./blocks";
 import {
   authorSchema,
   caseStudySchema,
+  costGuideSchema,
   guideSchema,
   industryPageSchema,
   postSchema,
@@ -20,11 +24,15 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   ctaSchema,
   faqSchema,
   roiMetricSchema,
+  costTierSchema,
+  featureMatrixRowSchema,
+  guideSectionSchema,
   authorSchema,
   servicePageSchema,
   industryPageSchema,
   caseStudySchema,
   guideSchema,
+  costGuideSchema,
   postSchema,
   redirectSchema,
 ];

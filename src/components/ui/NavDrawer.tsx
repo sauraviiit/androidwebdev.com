@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { label: "Services", href: "/#services" },
   { label: "Industries", href: "/#industries" },
   { label: "Case Studies", href: "/#case-studies" },
-  { label: "Guides", href: "/#guides" },
+  { label: "Cost Guides", href: "/#cost-guides" },
   { label: "Estimator", href: "/#estimator" },
   { label: "FAQ", href: "/#faq" },
 ];

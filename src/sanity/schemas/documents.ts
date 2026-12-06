@@ -28,9 +28,14 @@ export const authorSchema = defineType({
     }),
     defineField({
       name: "sameAs",
-      title: "Social / Authority Profiles",
+      title: "Social / Authority Profiles (include LinkedIn)",
       type: "array",
       of: [{ type: "url" }],
+    }),
+    defineField({
+      name: "linkedinUrl",
+      title: "LinkedIn Profile URL",
+      type: "url",
     }),
   ],
 });
@@ -304,6 +309,115 @@ export const postSchema = defineType({
     defineField({
       name: "ctaService",
       title: "CTA Service Reference",
+      type: "reference",
+      to: [{ type: "servicePage" }],
+    }),
+    defineField({ name: "seo", title: "SEO", type: "seo" }),
+  ],
+});
+
+export const costGuideSchema = defineType({
+  name: "costGuide",
+  title: "Programmatic Cost Guide",
+  type: "document",
+  fields: [
+    defineField({
+      name: "title",
+      title: "Title",
+      type: "string",
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: "slug",
+      title: "Slug (/cost-to-build/[slug])",
+      type: "slug",
+      options: { source: "title" },
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: "funnelStage",
+      title: "Funnel Stage (Keyword Matrix)",
+      type: "string",
+      options: {
+        list: [
+          { title: "Cost Intent (Highest ROI)", value: "cost-intent" },
+          { title: "Tech Comparison", value: "tech-comparison" },
+          { title: "Solution / Hire Intent", value: "solution-compliance" },
+        ],
+      },
+      initialValue: "cost-intent",
+    }),
+    defineField({
+      name: "targetKeyword",
+      title: "Target Keyword Pattern",
+      type: "string",
+    }),
+    defineField({
+      name: "h1Headline",
+      title: "Keyword-Focused H1",
+      type: "string",
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: "quickAnswerSummary",
+      title: "Quick-Answer Summary (40-50 words for Featured Snippets)",
+      type: "text",
+      rows: 3,
+      validation: (r) => r.required().max(380),
+    }),
+    defineField({
+      name: "costTable",
+      title: "3-Tier Cost Table (MVP, Mid-Market, Enterprise)",
+      type: "array",
+      of: [{ type: "costTier" }],
+      validation: (r) => r.min(3).max(3),
+    }),
+    defineField({
+      name: "featureMatrix",
+      title: "Feature & Tech Stack Matrix",
+      type: "array",
+      of: [{ type: "featureMatrixRow" }],
+    }),
+    defineField({
+      name: "sections",
+      title: "Structured H2/H3 Sections (Auto-indexed in Sticky TOC)",
+      type: "array",
+      of: [{ type: "guideSection" }],
+    }),
+    defineField({
+      name: "midPageCta",
+      title: "Mid-Page CTA Banner",
+      type: "object",
+      fields: [
+        defineField({ name: "headline", title: "Headline", type: "string" }),
+        defineField({ name: "subcopy", title: "Subcopy", type: "text", rows: 2 }),
+        defineField({ name: "buttonLabel", title: "Button Label", type: "string" }),
+        defineField({ name: "href", title: "Href", type: "string" }),
+      ],
+    }),
+    defineField({
+      name: "author",
+      title: "Author (E-E-A-T)",
+      type: "reference",
+      to: [{ type: "author" }],
+    }),
+    defineField({ name: "publishedAt", title: "Published At", type: "datetime" }),
+    defineField({ name: "readTime", title: "Read Time", type: "string" }),
+    defineField({
+      name: "faqs",
+      title: "FAQs (Synced to FAQPage JSON-LD)",
+      type: "array",
+      of: [{ type: "faqItem" }],
+    }),
+    defineField({
+      name: "relatedCaseStudy",
+      title: "Related Case Study",
+      type: "reference",
+      to: [{ type: "caseStudy" }],
+    }),
+    defineField({
+      name: "ctaService",
+      title: "Primary Service Card",
       type: "reference",
       to: [{ type: "servicePage" }],
     }),

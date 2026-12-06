@@ -15,6 +15,7 @@ import { FALLBACK_FAQS } from "@/lib/content/fallback";
 import { buildFaqSchema } from "@/lib/seo/schema";
 import {
   getCaseStudies,
+  getCostGuides,
   getGuides,
   getIndustries,
   getPosts,
@@ -26,13 +27,15 @@ export const revalidate = false;
 const SERVICE_ICONS = [Smartphone, Layers, Zap];
 
 export default async function HomePage() {
-  const [services, industries, caseStudies, guides, posts] = await Promise.all([
-    getServices(),
-    getIndustries(),
-    getCaseStudies(),
-    getGuides(),
-    getPosts(),
-  ]);
+  const [services, industries, caseStudies, costGuides, guides, posts] =
+    await Promise.all([
+      getServices(),
+      getIndustries(),
+      getCaseStudies(),
+      getCostGuides(),
+      getGuides(),
+      getPosts(),
+    ]);
 
   return (
     <>
@@ -264,6 +267,50 @@ export default async function HomePage() {
                 </Link>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Programmatic Cost Guides (High-Intent Keyword Matrix) */}
+      <section id="cost-guides" className="scroll-reveal py-16">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">
+              2027 Cost &amp; Architecture Guides
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
+              Transparent MVP, Mid-Market &amp; Enterprise cost breakdowns
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {costGuides.map((cg) => (
+              <Link
+                key={cg.slug}
+                href={`/cost-to-build/${cg.slug}`}
+                className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/75 p-6 transition hover:border-emerald-400/45"
+              >
+                <div>
+                  <span className="inline-block rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-emerald-300">
+                    {cg.funnelStage.replace("-", " ")}
+                  </span>
+                  <h3 className="mt-3 text-lg font-bold text-white">
+                    {cg.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                    {cg.quickAnswerSummary}
+                  </p>
+                </div>
+                <div className="mt-5 flex items-center justify-between border-t border-slate-800/80 pt-4 text-xs">
+                  <span className="font-semibold text-emerald-300">
+                    {cg.costTable[0]?.budgetRange || "View Tiers"}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-white">
+                    Read Guide <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

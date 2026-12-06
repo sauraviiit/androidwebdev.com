@@ -6,6 +6,7 @@ const ALLOWED_TYPES = new Set([
   "industryPage",
   "caseStudy",
   "guide",
+  "costGuide",
   "post",
   "author",
   "redirect",
