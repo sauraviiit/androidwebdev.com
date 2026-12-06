@@ -1,43 +1,35 @@
 import Link from "next/link";
 import { GlobalCtaDrawer } from "@/components/ui/GlobalCtaDrawer";
+import { HeaderNav } from "@/components/ui/HeaderNav";
 import { NavDrawer } from "@/components/ui/NavDrawer";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070b14]/80 backdrop-blur-md">
-      <div className="mx-auto flex h-[70px] w-full max-w-6xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-black/90 backdrop-blur-md">
+      <div className="mx-auto flex h-[74px] w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
           className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-white"
         >
-          <span className="inline-grid h-9 w-9 place-items-center rounded-xl border border-emerald-400/35 bg-gradient-to-br from-emerald-400/20 to-sky-400/20 font-mono text-xs text-emerald-300">
-            &lt;/&gt;
+          <span className="inline-grid h-8 w-8 place-items-center rounded-lg bg-[#146ef5] font-mono text-sm font-extrabold text-white shadow-md shadow-blue-600/30">
+            A
           </span>
-          <span>
-            Android<span className="text-emerald-400">WebDev</span>
+          <span className="tracking-tight">
+            android<span className="text-slate-300 font-semibold">webdev</span>
           </span>
         </Link>
 
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex"
-        >
-          <Link href="/#services" className="transition hover:text-white">
-            Services
-          </Link>
-          <Link href="/#industries" className="transition hover:text-white">
-            Industries
-          </Link>
-          <Link href="/#cost-guides" className="transition hover:text-white">
-            Cost Guides
-          </Link>
-          <Link href="/cost-calculator" className="transition hover:text-white">
-            Calculator
-          </Link>
-          <GlobalCtaDrawer />
-        </nav>
+        <HeaderNav />
 
-        <NavDrawer />
+        <div className="flex items-center gap-3">
+          <div className="hidden lg:block">
+            <GlobalCtaDrawer
+              label="Contact Us"
+              className="inline-flex items-center gap-2 rounded-full bg-[#146ef5] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-600"
+            />
+          </div>
+          <NavDrawer />
+        </div>
       </div>
     </header>
   );
@@ -45,24 +37,29 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-slate-800/80 py-10 text-sm text-slate-400">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
-        <p>
-          &copy; {new Date().getFullYear()} AndroidWebDev. Built on Next.js App
-          Router &amp; Cloudflare Edge.
-        </p>
-        <div className="flex flex-wrap gap-6">
+    <footer className="border-t border-white/10 bg-black py-12 text-sm text-slate-400">
+      <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-6 px-4 sm:px-6">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-grid h-7 w-7 place-items-center rounded-md bg-[#146ef5] font-mono text-xs font-extrabold text-white">
+            A
+          </span>
+          <p className="text-slate-300">
+            &copy; {new Date().getFullYear()} AndroidWebDev. Built on Next.js
+            App Router &amp; Cloudflare Edge.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-6 text-xs sm:text-sm">
           <Link
             href="/services/android-app-development"
             className="transition hover:text-white"
           >
-            Android Apps
+            Mobile Apps
           </Link>
           <Link
-            href="/services/nextjs-web-platforms"
+            href="/services/ai-and-generative-ai"
             className="transition hover:text-white"
           >
-            Next.js Platforms
+            AI Engineering
           </Link>
           <Link
             href="/cost-calculator"
@@ -76,20 +73,8 @@ export function SiteFooter() {
           >
             Cost Guides
           </Link>
-          <Link
-            href="/guides/nextjs-seo-silo-architecture"
-            className="transition hover:text-white"
-          >
-            SEO Guides
-          </Link>
-          <Link
-            href="/blog/rsc-first-nextjs-on-cloudflare"
-            className="transition hover:text-white"
-          >
-            Blog
-          </Link>
           <Link href="/studio" className="transition hover:text-white">
-            Studio
+            Media &amp; CMS Studio
           </Link>
         </div>
       </div>

@@ -7,7 +7,7 @@ import { LeadForm } from "@/components/ui/LeadForm";
 
 export function GlobalCtaDrawer({
   label = "Start a Project",
-  className = "rounded-xl bg-emerald-400 px-4 py-2 font-semibold text-slate-950 transition hover:bg-emerald-300",
+  className = "rounded-full bg-[#146ef5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-600",
 }: {
   label?: string;
   className?: string;

@@ -25,7 +25,7 @@ export function PortfolioShowcase({ items }: { items: PortfolioItem[] }) {
     <div>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-sky-400">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#146ef5]">
             Featured Portfolio &amp; Architecture Blueprints
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
@@ -39,10 +39,10 @@ export function PortfolioShowcase({ items }: { items: PortfolioItem[] }) {
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
                 activeCategory === cat
-                  ? "border-emerald-400 bg-emerald-400/15 text-emerald-300"
-                  : "border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700"
+                  ? "border-[#146ef5] bg-[#146ef5] text-white"
+                  : "border-white/10 bg-[#0a0e17] text-slate-300 hover:border-white/25"
               }`}
             >
               {cat}
@@ -56,7 +56,7 @@ export function PortfolioShowcase({ items }: { items: PortfolioItem[] }) {
           <Link
             key={item.slug}
             href={`/case-studies/${item.slug}`}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/75 transition hover:border-emerald-400/45"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0a0e17] transition hover:border-[#146ef5]/60"
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-800 bg-slate-950">
               <Image

@@ -24,7 +24,7 @@ export function NavDrawer() {
         <button
           type="button"
           aria-label="Open navigation menu"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-200 transition hover:border-emerald-400/40 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:border-[#146ef5] lg:hidden"
         >
           <Menu className="h-5 w-5" />
         </button>
