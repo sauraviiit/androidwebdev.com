@@ -18,12 +18,81 @@
   }
 }
 
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes arrowmove {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(3px, -3px);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 36s linear infinite;
+}
+
+.marquee-group:hover .animate-marquee,
+.marquee-group:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+.group:hover .arrow-move {
+  animation: arrowmove 0.65s ease-in-out infinite;
+}
+
+.shimmer-badge {
+  background: linear-gradient(
+    110deg,
+    rgba(20, 110, 245, 0.16) 25%,
+    rgba(96, 165, 250, 0.35) 50%,
+    rgba(20, 110, 245, 0.16) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-sweep 4s linear infinite;
+}
+
 /* Native CSS scroll-driven animation (zero JS overhead, progressive enhancement) */
 @supports (animation-timeline: view()) {
   @keyframes reveal-up {
     from {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(22px);
     }
     to {
       opacity: 1;
@@ -34,7 +103,7 @@
   .scroll-reveal {
     animation: reveal-up linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 20%;
+    animation-range: entry 0% cover 22%;
   }
 }
 
@@ -42,6 +111,9 @@
   html {
     scroll-behavior: auto;
   }
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .shimmer-badge,
   .scroll-reveal {
     animation: none !important;
   }
